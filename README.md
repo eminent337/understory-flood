@@ -1,12 +1,30 @@
 # understory-flood
 
-**Reproducible Ghana-first dual-frequency SAR (Sentinel-1 C-band + ALOS PALSAR L-band), Copernicus GLO-30 DEM hydrology, and conformal uncertainty benchmark for all-weather flood, mangrove, and vegetated wetland mapping.**
+**Reproducible Ghana-first dual-frequency SAR (Sentinel-1 C-band + ALOS PALSAR L-band), Copernicus GLO-30 DEM hydrology, and shift-weighted conformal uncertainty benchmark for flood, mangrove, and vegetated wetland mapping.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25834191.svg)](https://doi.org/10.5281/zenodo.25834191)
+
+## Citation
+
+If you use this benchmark, code, or preprint, please cite:
+
+> Aryee, P. (2026). *Dual-Frequency SAR and Terrain Hydrology Fusion with Shift-Weighted Conformal Uncertainty for Flood and Mangrove Mapping in Ghana.* Zenodo. https://doi.org/10.5281/zenodo.25834191
+
+```bibtex
+@misc{aryee2026understoryflood,
+  author       = {Aryee, Peter},
+  title        = {Dual-Frequency SAR and Terrain Hydrology Fusion with Shift-Weighted Conformal Uncertainty for Flood and Mangrove Mapping in Ghana},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25834191},
+  url          = {https://doi.org/10.5281/zenodo.25834191}
+}
+```
 
 > **Note:** The earlier US forested wetland benchmark (USGS 3DEP + USFWS NWI across 4 US basins) is preserved intact in git history under tag [`us-v1-archive`](../../releases/tag/us-v1-archive).
 
-## Why Ghana Needs All-Weather Multi-Frequency SAR
+## Why Ghana Needs Multi-Frequency SAR
 
 Persistent West African monsoon cloud cover and dense coastal mangroves blind optical water mapping precisely during extreme flood events such as the **2023 Akosombo Dam spillage**. Across four co-registered 30 m UTM Ghana wetland and floodplain ecoregions streamed from Microsoft Planetary Computer (`100.0%` valid COP-DEM-30 and Sentinel-1 RTC coverage in every basin):
 
