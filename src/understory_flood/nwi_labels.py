@@ -13,6 +13,8 @@ Queries the official USFWS Wetlands MapServer REST endpoint by exact basin bbox
 from __future__ import annotations
 
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -51,9 +53,10 @@ def classify_nwi_attribute(attr: str | None) -> int:
 
 def fetch_nwi_features(
     bbox_wgs84: tuple[float, float, float, float],
-    page_size: int = 500,
-    max_pages: int = 30,
-    timeout: int = 30,
+    page_size: int = 250,
+    max_pages: int = 60,
+    timeout: int = 45,
+    max_retries: int = 4,
 ) -> list[dict]:
     """Fetch paginated GeoJSON wetland polygons intersecting bbox_wgs84 from USFWS NWI."""
     x0, y0, x1, y1 = bbox_wgs84
@@ -74,8 +77,20 @@ def fetch_nwi_features(
         })
         url = f"{NWI_REST_URL}?{params}"
         req = urllib.request.Request(url, headers={"User-Agent": "understory-flood/0.1 (research)"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read())
+        data = None
+        last_exc: Exception | None = None
+        for attempt in range(max_retries):
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    data = json.loads(resp.read())
+                break
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+                last_exc = exc
+                time.sleep(2.0 * (2 ** attempt))
+        if data is None:
+            # Keep already-fetched polygons instead of crashing a full basin stream
+            print(f"    [NWI retry exhausted at offset={offset}: {last_exc}]")
+            break
         batch = data.get("features", [])
         if not batch:
             break
