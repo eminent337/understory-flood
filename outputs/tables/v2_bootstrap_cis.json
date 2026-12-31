@@ -1,0 +1,17 @@
+{
+  "Full_Fusion_minus_Optical_Only": {
+    "delta_auc": 0.38902762936328145,
+    "ci95_low": 0.38189725424184934,
+    "ci95_high": 0.39642652547717533
+  },
+  "SAR_LiDAR_Fusion_minus_C_Band_SAR": {
+    "delta_auc": 0.08492160309807029,
+    "ci95_low": 0.07775366607475477,
+    "ci95_high": 0.09240206850102513
+  },
+  "DualFreq_SAR_minus_C_Band_SAR": {
+    "delta_auc": -0.007625167546452385,
+    "ci95_low": -0.012561350075525496,
+    "ci95_high": -0.002733642389817577
+  }
+}
