@@ -279,7 +279,6 @@ def main() -> None:
     # PyTorch 9x9 spatial patch CNN (compact stratified subsample per basin for CPU speed)
     print("\n=== Training PyTorch FloodPatchCNN (9x9 spatial context, LOBO) ===")
     patch_dict: dict[str, tuple[np.ndarray, np.ndarray]] = {}
-    rng = np.random.default_rng(42)
     for name in basin_names:
         data = basins[name]
         stack = np.stack([data[c].astype(np.float32) for c in feat_cols], axis=0)
