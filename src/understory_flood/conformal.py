@@ -1,4 +1,4 @@
-"""Conformal prediction sets for calibrated flood-mapping uncertainty."""
+"""Conformal prediction sets and calibration diagnostics for sub-canopy flood mapping."""
 
 from __future__ import annotations
 
@@ -6,11 +6,7 @@ import numpy as np
 
 
 def split_conformal_threshold(probs_cal: np.ndarray, y_cal: np.ndarray, alpha: float = 0.10) -> float:
-    """Compute finite-sample split conformal nonconformity quantile q_hat.
-
-    Nonconformity score: s_i = 1 - P(y_i | x_i).
-    A label c in {0, 1} is included in the prediction set iff P(c | x) >= 1 - q_hat.
-    """
+    """Compute finite-sample split conformal nonconformity quantile q_hat."""
     y_idx = np.asarray(y_cal, dtype=int)
     p_true = np.where(y_idx == 1, probs_cal, 1.0 - probs_cal)
     scores = 1.0 - p_true
@@ -24,7 +20,7 @@ def mondrian_thresholds(
     y_cal: np.ndarray,
     alpha: float = 0.10,
 ) -> tuple[float, float]:
-    """Class-conditional conformal thresholds (q0 for dry, q1 for inundated)."""
+    """Class-conditional conformal thresholds (q0 for dry, q1 for wet/forested wetland)."""
     y_idx = np.asarray(y_cal, dtype=int)
     p0 = 1.0 - probs_cal[y_idx == 0]
     p1 = probs_cal[y_idx == 1]
@@ -38,6 +34,30 @@ def mondrian_thresholds(
         return float(np.quantile(scores, level, method="higher"))
 
     return _q(p0), _q(p1)
+
+
+def weighted_conformal_threshold(
+    probs_cal: np.ndarray,
+    y_cal: np.ndarray,
+    weights_cal: np.ndarray,
+    alpha: float = 0.10,
+) -> float:
+    """Compute covariate-shift-weighted conformal quantile (Tibshirani et al., 2019).
+
+    Up-weights calibration samples whose feature/density ratio resembles the target basin.
+    """
+    y_idx = np.asarray(y_cal, dtype=int)
+    p_true = np.where(y_idx == 1, probs_cal, 1.0 - probs_cal)
+    scores = 1.0 - p_true
+    w = np.clip(np.asarray(weights_cal, dtype=np.float64), 1e-6, None)
+    w = w / np.sum(w)
+
+    order = np.argsort(scores)
+    scores_sorted = scores[order]
+    cdf = np.cumsum(w[order])
+    idx = int(np.searchsorted(cdf, 1.0 - alpha, side="left"))
+    idx = min(idx, len(scores_sorted) - 1)
+    return float(scores_sorted[idx])
 
 
 def prediction_set_stats(
@@ -64,3 +84,22 @@ def prediction_set_stats(
         "empty_frac": float(np.mean(set_size == 0)),
         "mean_set_size": float(np.mean(set_size)),
     }
+
+
+def expected_calibration_error(probs: np.ndarray, y_true: np.ndarray, n_bins: int = 10) -> float:
+    """Compute binned Expected Calibration Error (ECE) on [0, 1]."""
+    y = np.asarray(y_true, dtype=np.float64)
+    p = np.clip(np.asarray(probs, dtype=np.float64), 0.0, 1.0)
+    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    n = len(y)
+    if n == 0:
+        return float("nan")
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        if hi == 1.0:
+            mask = (p >= lo) & (p <= hi)
+        else:
+            mask = (p >= lo) & (p < hi)
+        if np.any(mask):
+            ece += (np.sum(mask) / n) * abs(float(np.mean(y[mask])) - float(np.mean(p[mask])))
+    return float(ece)

@@ -46,8 +46,8 @@ basins:
     ecoregion: "Lower Mississippi bottomland hardwood"
     epsg: 32615
     bbox_wgs84: [-91.14, 34.34, -91.02, 34.42]
-    usgs_gauge_id: "07077800"
-    usgs_gauge_name: "White River at Clarendon, AR"
+    usgs_gauge_id: "07077000"
+    usgs_gauge_name: "White River at DeValls Bluff, AR"
     wet_window: "2019-05-20/2019-07-05"
     dry_window: "2019-09-15/2019-10-31"
     event_note: "2019 Lower Mississippi/Arkansas/White River flood"
