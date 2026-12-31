@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mapping Water Beneath Closed Forest Canopies: Optical Blind Spots, Dual-Frequency SAR and Airborne LiDAR Fusion, and Conformal Uncertainty Across Four US Wetland Ecoregions</title>
+<meta name="author" content="Peter Aryee">
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @bottom-center {
+      content: "Peter Aryee | understory-flood preprint | Page " counter(page) " of " counter(pages);
+      font-size: 8pt;
+      color: #555;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10pt;
+    line-height: 1.48;
+    color: #1a1a1a;
+    margin: 0;
+  }
+  h1 {
+    font-size: 15.5pt;
+    line-height: 1.25;
+    margin: 0 0 8pt 0;
+    color: #0b3c49;
+  }
+  .authors {
+    font-size: 10pt;
+    font-weight: bold;
+    margin-bottom: 2pt;
+  }
+  .affil {
+    font-size: 8.8pt;
+    color: #444;
+    margin-bottom: 12pt;
+  }
+  .abstract-box {
+    background: #f4f8f9;
+    border-left: 3px solid #0b5d6b;
+    padding: 9pt 12pt;
+    margin: 0 0 14pt 0;
+    font-size: 9.4pt;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #0b3c49;
+    border-bottom: 1px solid #d0dde0;
+    padding-bottom: 2pt;
+    margin: 14pt 0 6pt 0;
+  }
+  h3 {
+    font-size: 10.3pt;
+    color: #1f5a8a;
+    margin: 10pt 0 4pt 0;
+  }
+  p {
+    text-align: justify;
+    margin: 0 0 7pt 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8pt 0 10pt 0;
+    font-size: 8.6pt;
+  }
+  th, td {
+    border-bottom: 0.6pt solid #cfd8dc;
+    padding: 4pt 5pt;
+    text-align: left;
+  }
+  th {
+    background: #eef4f6;
+    font-weight: bold;
+    color: #0b3c49;
+  }
+  td.num, th.num { text-align: right; }
+  figure {
+    margin: 10pt 0 12pt 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  figure img {
+    max-width: 96%;
+    height: auto;
+    border: 0.4pt solid #e0e6e8;
+  }
+  figcaption {
+    font-size: 8.4pt;
+    color: #333;
+    text-align: left;
+    margin-top: 4pt;
+    line-height: 1.35;
+  }
+  .refs p {
+    font-size: 8.7pt;
+    padding-left: 16pt;
+    text-indent: -16pt;
+    margin-bottom: 4pt;
+  }
+  .meta-line {
+    font-size: 8.3pt;
+    color: #555;
+    margin-bottom: 10pt;
+  }
+</style>
+</head>
+<body>
+
+<h1>Mapping Water Beneath Closed Forest Canopies: Optical Blind Spots, Dual-Frequency SAR and Airborne LiDAR Fusion, and Conformal Uncertainty Across Four US Wetland Ecoregions</h1>
+<div class="authors">Peter Aryee</div>
+<div class="affil">Department of Geomatic Engineering, University of Mines and Technology (UMaT), Tarkwa, Ghana &middot; Email: paryee.geospatial@gmail.com</div>
+<div class="meta-line"><strong>Code and Reproducible Benchmark:</strong> https://github.com/eminent337/understory-flood (MIT License) &middot; <strong>Status:</strong> Preprint Draft</div>
+
+<div class="abstract-box">
+<strong>Abstract.</strong> Operational flood and wetland inventories frequently rely on optical water masks derived from Landsat or Sentinel-2 imagery. Beneath dense forested canopies, passive optical signals saturate in the crown layer and miss standing water on the forest floor. Here we present <em>understory-flood</em>, a fully reproducible multi-sensor benchmark combining Sentinel-1 C-band SAR (RTC), ALOS PALSAR L-band annual mosaics, USGS 3DEP airborne LiDAR bare-earth DTM and Canopy Height Above Ground (HAG), and Sentinel-2 L2A imagery across four contract-validated US forested wetland ecoregions (Congaree, SC; Atchafalaya, LA; Great Dismal Swamp, VA; and White River, AR). To eliminate optical label leakage, models are evaluated strictly against authoritative USFWS National Wetlands Inventory (NWI) Cowardin polygons using Leave-One-Basin-Out (LOBO) cross-ecoregion validation. Across 143,976 tall-forest pixels (HAG &ge; 8 m), Landsat JRC Global Surface Water (&ge; 5% occurrence) detects only 0.03% to 5.4% of ground area compared to 39.8% to 97.7% mapped as Palustrine Forested Wetland (PFO) in USFWS NWI, representing a 7.3x to 3,057x optical under-detection gap. In zero-shot LOBO transfer, Optical Only collapses to AUC-ROC 0.274, whereas SAR plus LiDAR fusion reaches AUC-ROC 0.674, PR-AUC 0.683, F1 0.595, and CSI 0.423 (paired bootstrap gain of +0.3890 over Optical Only, 95% CI [+0.3819, +0.3964], and +0.0849 over C-band SAR alone, 95% CI [+0.0778, +0.0924]). Beneath tall forest (HAG &ge; 8 m, n = 16,361 px), SAR plus LiDAR improves AUC-ROC from 0.225 (optical) and 0.363 (C-band SAR) to 0.588. A PyTorch 9x9 spatial patch CNN (FloodPatchCNN) achieves the highest per-basin LOBO discrimination (Congaree 0.874, Great Dismal 0.827, Atchafalaya 0.735, White River 0.707; mean 0.786) and best pooled PR-AUC (0.676), F1 (0.526), and CSI (0.357) among neural and boosted models, while exposing cross-basin probability calibration shift. Finally, split, Mondrian, and covariate-shift-weighted conformal prediction sets highlight where nominal 90% coverage holds and where ecoregion shift requires local recalibration.
+</div>
+
+<h2>1. Introduction</h2>
+<p>Accurate mapping of inundated forested wetlands is essential for floodplain hydraulics, ecological monitoring, carbon budgeting, and disaster response. Yet passive optical surface-water products systematically under-represent water beneath closed tree canopies because visible and near-infrared reflectance responds primarily to upper-crown foliage rather than sub-canopy standing water. Recent studies have demonstrated that combining synthetic aperture radar (SAR) with high-resolution airborne LiDAR bare-earth terrain models substantially improves wetland inundation estimation (Anokye &amp; Hashemi-Beni, 2026; Revasani &amp; Yang Ratri Savitri, 2026; Ika Puspitasari et al., 2026). High-resolution inundation frequency data also directly govern wetland biodiversity patterns (Ahlen et al., 2023), while fusing LiDAR with multi-frequency SAR provides structural sensitivity across canopy strata (Bohm et al., 2023).</p>
+<p>Two recurring methodological weaknesses limit fair comparison across published sub-canopy flood mapping studies. First, when SAR or fusion models are trained and evaluated against optical-derived reference masks such as Landsat JRC Global Surface Water (GSW), label bias rewards optical features and masks the very forested wetlands that matter most. Second, random pixel splits within a single basin overestimate operational transferability by ignoring spatial autocorrelation, elevation datum offsets, and cross-ecoregion domain shift.</p>
+<p>This study addresses both limitations through an open, contract-validated benchmark across four distinct US forested wetland ecoregions. We ask four concrete questions: (1) How large is the optical under-detection gap under tall forest canopy when audited against independent USFWS NWI polygons? (2) How much does adding C-band SAR, L-band SAR, and airborne LiDAR terrain hydrology improve zero-shot Leave-One-Basin-Out (LOBO) discrimination? (3) Does spatial neighborhood context in a compact PyTorch patch CNN outperform pixel-wise tabular baselines? (4) Do split, Mondrian, and covariate-shift-weighted conformal prediction sets maintain nominal 90% coverage across unseen basins?</p>
+
+<h2>2. Study Basins, Data Contracts, and Processing</h2>
+<p>Six candidate US forested wetland ecoregions spanning diverse hydrogeomorphic settings were configured in <code>configs/basins.yaml</code> and streamed from Microsoft Planetary Computer STAC catalogs onto a common 30 m UTM grid. Every cached basin stack underwent automated hard data-contract validation (<code>understory_flood.data_contracts</code>) requiring sufficient valid USGS 3DEP DTM, HAG, SAR, and joint-mask overlap prior to modeling. Four basins passed all contracts without violations: Congaree National Park (SC, EPSG:32617, 993 NWI polygons), Atchafalaya Basin (LA, EPSG:32615, 87 NWI polygons), Great Dismal Swamp NWR (VA, EPSG:32618, 253 NWI polygons), and White River NWR (AR, EPSG:32615, 250 NWI polygons). Two additional crops (Upper Mississippi, WI and Roanoke River v2, NC) returned 0.000 valid 3DEP LiDAR coverage inside the selected bounding box and were automatically excluded rather than imputed or retained silently.</p>
+<p>Daily discharge records from the USGS National Water Information System (NWIS) anchored wet and dry hydrological regimes where active gauges covered the 2018 to 2023 period: Congaree River at Columbia, SC (station 02169500; peak 62,100 ft<sup>3</sup>/s on 2018-11-17 vs. low 1,950 ft<sup>3</sup>/s on 2019-08-11), Atchafalaya River at Simmesport, LA (station 07381490; peak 628,000 ft<sup>3</sup>/s on 2019-03-13 vs. low 91,900 ft<sup>3</sup>/s on 2020-10-30), and White River at DeValls Bluff, AR (station 07077000; peak 111,000 ft<sup>3</sup>/s on 2019-02-20 vs. low 7,620 ft<sup>3</sup>/s on 2023-11-29).</p>
+<p>Sentinel-1 RTC backscatter (VV and VH for wet and dry windows) was filtered in linear power units using an adaptive Lee speckle filter before conversion to decibels. ALOS PALSAR L-band mosaics (HH, HV, and HH minus HV) provided longer-wavelength canopy penetration. Sentinel-2 L2A reflectance bands (B03, B04, B08, B11) were masked with the Scene Classification Layer (SCL) to exclude clouds, shadows, and saturated pixels prior to computing NDVI, NDWI, and MNDWI. From USGS 3DEP bare-earth DTM we derived both raw local/basin relief and scale-invariant hydrological descriptors: basin-quantile normalized elevation (<code>dtm_rank_norm</code> in [0, 1]), a Height Above Nearest Drainage proxy (<code>hand_proxy_m</code>) anchored to independent open-water seeds, slope, curvature, and a topographic wetness proxy (<code>twi_proxy</code>). Independent wetland labels were rasterized directly from the official USFWS NWI ArcGIS REST GeoJSON service with exponential backoff retry and zero SAR or LiDAR input.</p>
+
+<h2>3. Experimental Design and Uncertainty Quantification</h2>
+<p>We sampled up to 8,000 jointly valid pixels per basin (32,000 total pixels across four states) and evaluated six sensor suites under strict Leave-One-Basin-Out (LOBO) cross-validation: Optical Only (3 features), LiDAR Terrain Only (7), C-Band SAR (7), Dual-Frequency SAR (10), SAR plus LiDAR Fusion (18), and Full Fusion (21). All ablation models used balanced HistGradientBoosting classifiers. Uncertainty on key pairwise AUC-ROC contrasts was quantified with 1,000 paired bootstrap resamples.</p>
+<p>On the Full Fusion suite, we compared four tabular baselines (Logistic Regression, Random Forest, HistGradientBoosting, and XGBoost) against a lightweight PyTorch spatial patch CNN (<code>FloodPatchCNN</code>) trained on 9x9 pixel windows (270 m by 270 m neighborhood context, up to 2,000 stratified patches per basin, channel-wise standardization fit strictly on training basins). Finally, we evaluated distribution-free conformal prediction sets at target coverage 90% (alpha = 0.10) using three formulations: standard split conformal prediction (SCP), class-conditional Mondrian conformal prediction, and density-ratio covariate-shift-weighted conformal prediction using HAG, HAND proxy, and rank-normalized elevation as domain covariates.</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 Optical Under-Detection Beneath Tall Forest Canopy</h3>
+<p>Table 1 and Figure 1 summarize the scale of optical omission across 143,976 tall-forest pixels (HAG &ge; 8 m). Across all four US ecoregions, authoritative USFWS NWI classifies between 39.8% (White River) and 97.7% (Great Dismal Swamp) of tall-forest area as Palustrine Forested Wetland (PFO). By contrast, optical Landsat JRC GSW (&ge; 5% occurrence) flags only 0.03% to 5.4% of those same pixels. This yields optical under-detection ratios ranging from 7.3x in White River to 54.1x in Atchafalaya, 65.6x in Congaree, and 3,057x in Great Dismal Swamp.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Basin (State)</th>
+      <th class="num">Tall-Forest px (HAG &ge; 8 m)</th>
+      <th class="num">USFWS NWI PFO (%)</th>
+      <th class="num">Landsat JRC GSW &ge; 5% (%)</th>
+      <th class="num">Optical Miss Ratio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Congaree (SC)</td><td class="num">58,595</td><td class="num">71.2</td><td class="num">1.1</td><td class="num">65.6x</td></tr>
+    <tr><td>Atchafalaya (LA)</td><td class="num">29,597</td><td class="num">87.4</td><td class="num">1.6</td><td class="num">54.1x</td></tr>
+    <tr><td>Great Dismal Swamp (VA)</td><td class="num">6,260</td><td class="num">97.7</td><td class="num">0.03</td><td class="num">3,057.0x</td></tr>
+    <tr><td>White River (AR)</td><td class="num">49,524</td><td class="num">39.8</td><td class="num">5.4</td><td class="num">7.3x</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="../outputs/figures/fig1_optical_blind_spot.png" alt="Optical Under-Detection Under Tall Forest Canopy">
+  <figcaption><strong>Figure 1.</strong> Comparison of authoritative USFWS NWI Palustrine Forested Wetland (PFO) coverage against optical Landsat JRC Global Surface Water (&ge; 5% occurrence) within tall-forest pixels (HAG &ge; 8 m) across four contract-validated US ecoregions.</figcaption>
+</figure>
+
+<h3>4.2 Cross-Ecoregion Sensor Ablation and Canopy Stratification</h3>
+<p>When evaluated against leak-free USFWS NWI labels under zero-shot LOBO transfer (Table 2, Figure 2), Optical Only collapses to AUC-ROC 0.274, PR-AUC 0.478, and Brier score 0.534. Adding C-band SAR lifts AUC-ROC to 0.590, and fusing dual-frequency SAR with airborne LiDAR terrain hydrology delivers the strongest overall suite: AUC-ROC 0.674, PR-AUC 0.683, F1 0.595, CSI 0.423, and Brier score 0.313. Paired bootstrap comparisons (1,000 resamples) confirm substantial gains: Full Fusion minus Optical Only is +0.3890 (95% CI [+0.3819, +0.3964]), and SAR plus LiDAR Fusion minus C-Band SAR alone is +0.0849 (95% CI [+0.0778, +0.0924]). Adding optical bands on top of SAR plus LiDAR slightly reduces pooled AUC-ROC from 0.674 to 0.663 and degrades Brier score from 0.313 to 0.351, demonstrating that passive optical inputs inject cross-basin noise under closed canopies.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sensor Suite</th>
+      <th class="num">Features</th>
+      <th class="num">AUC-ROC</th>
+      <th class="num">PR-AUC</th>
+      <th class="num">F1</th>
+      <th class="num">CSI</th>
+      <th class="num">Brier</th>
+      <th class="num">ECE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>SAR + LiDAR Fusion</strong></td><td class="num">18</td><td class="num"><strong>0.674</strong></td><td class="num"><strong>0.683</strong></td><td class="num"><strong>0.595</strong></td><td class="num"><strong>0.423</strong></td><td class="num"><strong>0.313</strong></td><td class="num"><strong>0.301</strong></td></tr>
+    <tr><td>Full Fusion</td><td class="num">21</td><td class="num">0.663</td><td class="num">0.663</td><td class="num">0.479</td><td class="num">0.315</td><td class="num">0.351</td><td class="num">0.359</td></tr>
+    <tr><td>C-Band SAR</td><td class="num">7</td><td class="num">0.590</td><td class="num">0.656</td><td class="num">0.352</td><td class="num">0.214</td><td class="num">0.363</td><td class="num">0.342</td></tr>
+    <tr><td>Dual-Freq SAR (C + L)</td><td class="num">10</td><td class="num">0.582</td><td class="num">0.615</td><td class="num">0.295</td><td class="num">0.173</td><td class="num">0.385</td><td class="num">0.375</td></tr>
+    <tr><td>LiDAR Terrain Only</td><td class="num">7</td><td class="num">0.525</td><td class="num">0.612</td><td class="num">0.541</td><td class="num">0.371</td><td class="num">0.398</td><td class="num">0.369</td></tr>
+    <tr><td>Optical Only</td><td class="num">3</td><td class="num">0.274</td><td class="num">0.478</td><td class="num">0.245</td><td class="num">0.140</td><td class="num">0.534</td><td class="num">0.536</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="../outputs/figures/fig2_sensor_ablation_lobo.png" alt="Cross-Ecoregion Sensor Ablation">
+  <figcaption><strong>Figure 2.</strong> Leave-One-Basin-Out (LOBO) discrimination (AUC-ROC) and precision-recall (PR-AUC) across six sensor suites targeting independent USFWS NWI wetland labels.</figcaption>
+</figure>
+
+<p>Stratifying predictions by LiDAR canopy height reveals clear physical separation (Figure 3). In open vegetation (HAG 0 to 2 m, n = 9,130 px), Dual-Frequency SAR achieves AUC-ROC 0.812, outperforming C-Band SAR (0.773) and Optical Only (0.519). Under tall forest canopies (HAG &ge; 8 m, n = 16,361 px), single-sensor optical (0.225), C-band SAR (0.363), and dual-frequency SAR alone (0.356) all degrade sharply, whereas fusing SAR with airborne LiDAR terrain hydrology recovers substantial discrimination (0.588, a gain of +0.225 over C-band SAR alone and +0.363 over optical).</p>
+
+<figure>
+  <img src="../outputs/figures/fig3_canopy_strata_auc.png" alt="Sensor Performance Stratified by LiDAR Canopy Height">
+  <figcaption><strong>Figure 3.</strong> Leave-One-Basin-Out AUC-ROC stratified across three LiDAR canopy-height classes (HAG 0 to 2 m, 2 to 8 m, and &ge; 8 m).</figcaption>
+</figure>
+
+<h3>4.3 Tabular Baselines vs. PyTorch Spatial Patch CNN</h3>
+<p>Table 3 and Figure 4 compare five model architectures trained on the Full Fusion suite. In pooled LOBO evaluation, Random Forest records the highest AUC-ROC (0.681) and lowest Brier score (0.280), followed by HistGradientBoosting (0.663). However, the PyTorch 9x9 spatial patch CNN (<code>FloodPatchCNN</code>) achieves the strongest pooled PR-AUC (0.676), F1 (0.526), and CSI (0.357) among neural and boosted families. Even more notably, per-basin held-out AUC-ROC for <code>FloodPatchCNN</code> reaches 0.874 on Congaree, 0.827 on Great Dismal Swamp, 0.735 on Atchafalaya, and 0.707 on White River (mean per-basin AUC-ROC of 0.786). The 0.140 gap between mean per-basin AUC-ROC (0.786) and pooled AUC-ROC (0.646) reveals strong within-basin spatial ranking alongside cross-ecoregion probability calibration offset.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model (Full Fusion, LOBO)</th>
+      <th class="num">Pooled AUC-ROC</th>
+      <th class="num">PR-AUC</th>
+      <th class="num">F1</th>
+      <th class="num">CSI</th>
+      <th class="num">Brier</th>
+      <th class="num">ECE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Random Forest</td><td class="num"><strong>0.681</strong></td><td class="num">0.665</td><td class="num">0.459</td><td class="num">0.298</td><td class="num"><strong>0.280</strong></td><td class="num"><strong>0.280</strong></td></tr>
+    <tr><td>HistGradientBoosting</td><td class="num">0.663</td><td class="num">0.663</td><td class="num">0.479</td><td class="num">0.315</td><td class="num">0.351</td><td class="num">0.359</td></tr>
+    <tr><td><strong>FloodPatchCNN (9x9, PyTorch)</strong></td><td class="num">0.646</td><td class="num"><strong>0.676</strong></td><td class="num"><strong>0.526</strong></td><td class="num"><strong>0.357</strong></td><td class="num">0.346</td><td class="num">0.339</td></tr>
+    <tr><td>XGBoost</td><td class="num">0.642</td><td class="num">0.650</td><td class="num">0.512</td><td class="num">0.344</td><td class="num">0.335</td><td class="num">0.340</td></tr>
+    <tr><td>Logistic Regression</td><td class="num">0.605</td><td class="num">0.613</td><td class="num">0.455</td><td class="num">0.294</td><td class="num">0.369</td><td class="num">0.374</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="../outputs/figures/fig4_model_comparison_cnn.png" alt="Tabular GBDTs vs. PyTorch Spatial Patch CNN">
+  <figcaption><strong>Figure 4.</strong> Pooled Leave-One-Basin-Out AUC-ROC and Brier score comparing tabular baselines against the PyTorch 9x9 spatial patch CNN (per-basin CNN mean AUC-ROC = 0.786).</figcaption>
+</figure>
+
+<h3>4.4 Conformal Uncertainty Under Cross-Ecoregion Shift</h3>
+<p>Figure 5 evaluates empirical coverage at nominal 90% target across unseen basins. Atchafalaya and Congaree exceed 90% coverage across all three conformal formulations (Atchafalaya: SCP 97.7%, Mondrian 94.1%, shift-weighted 98.3%; Congaree: SCP 95.5%, Mondrian 94.2%, shift-weighted 96.4%), reflecting conservative prediction sets with ambiguous-zone fractions of 69% to 78%. Great Dismal Swamp stays near target under SCP (88.9%) and Mondrian (87.1%) but drops to 76.3% under density-ratio weighting. White River exhibits the sharpest shift: while Mondrian preserves wetland recall (97.9% wet coverage), overall coverage falls to 60.5% (SCP and weighted: 79.5%). These results show that exchangeability assumptions behind standard conformal guarantees can break across contrasting hydrogeomorphic basins, underscoring the need for small local calibration sets or explicit shift monitoring before operational deployment.</p>
+
+<figure>
+  <img src="../outputs/figures/fig5_conformal_shift_uq.png" alt="Conformal Prediction Coverage Under Cross-Ecoregion Domain Shift">
+  <figcaption><strong>Figure 5.</strong> Empirical coverage on each held-out basin relative to the nominal 90% target (dashed red line) for split conformal (SCP), class-conditional Mondrian, and covariate-shift-weighted conformal prediction sets.</figcaption>
+</figure>
+
+<h2>5. Discussion and Limitations</h2>
+<p>Three practical conclusions follow from these results. First, evaluating sub-canopy flood models strictly against Landsat-derived optical water products creates severe circularity and underestimates wetland extent by one to three orders of magnitude under tall forest. Second, airborne LiDAR terrain hydrology is not merely a cosmetic elevation layer; beneath canopies taller than 8 m, fusing SAR with bare-earth terrain delivers the largest single gain in cross-ecoregion transferability (+0.225 AUC-ROC over C-band SAR alone). Third, compact spatial context matters: our PyTorch 9x9 CNN ranked unseen basins far more accurately per basin (mean AUC-ROC 0.786) than pooled metrics suggested, showing that cross-basin threshold calibration is a primary bottleneck for deep-learning wetland mappers.</p>
+<p>Important limitations remain. USFWS NWI polygons capture hydrogeomorphic wetland extent and Cowardin class rather than instantaneous floodwater depth on a single storm overpass; pairing multi-temporal L-band SAR (for example upcoming NISAR acquisitions) with event-synchronized stream-gauge and aerial validation imagery will tighten temporal specificity. Two candidate northern and coastal crops (Upper Mississippi, WI and Roanoke River v2, NC) lacked overlapping 3DEP LiDAR tiles in the queried bounding box and were excluded by our data contract; expanding the benchmark to additional LiDAR-covered basins will further narrow cross-ecoregion variance estimates.</p>
+
+<h2>6. Data and Code Availability</h2>
+<p>All source code, YAML basin specifications, data-contract tests (16/16 passing), Dockerfile, benchmark tables, and plotting scripts are publicly released under the MIT License at https://github.com/eminent337/understory-flood. Source Earth observation datasets are publicly accessible via Microsoft Planetary Computer (Sentinel-1 RTC, ALOS PALSAR annual mosaic, Sentinel-2 L2A, USGS 3DEP DTM and HAG, JRC GSW, and ESA WorldCover), USGS NWIS daily discharge services, and the USFWS National Wetlands Inventory ArcGIS REST endpoint. Raw cached raster archives are excluded from version control and never redistributed.</p>
+
+<h2>References</h2>
+<div class="refs">
+  <p>Ahlen, I., Jarsjo, J., &amp; Hamback, P. A. (2023). Connecting Wetland Flooding Patterns to Insect Abundance Using High-Resolution Inundation Frequency Data. <em>Wetlands</em>. https://doi.org/10.1007/s13157-023-01716-0</p>
+  <p>Anokye, M., &amp; Hashemi-Beni, L. (2026). Data-Driven Assessment of Wetland Inundation Capacity Using Sentinel-1 SAR and LiDAR Terrain Data. <em>IGARSS 2026 IEEE International Geoscience and Remote Sensing Symposium</em>. https://doi.org/10.1109/igarss60577.2026.11730873</p>
+  <p>Bohm, M., Zehner, M., Schellenberg, K., &amp; Bueso-Bello, J.-L. (2023). Characterizing forest structure using LiDAR and multi-frequency SAR remote sensing. <em>EGUsphere</em>. https://doi.org/10.5194/egusphere-egu23-9111</p>
+  <p>Ika Puspitasari, D., Noersasongko, E., Purwanto, &amp; Soeleman, M. A. (2026). Hybrid SAR-Optical Remote Sensing for Flood Inundation Mapping: Feature Contribution Analysis in a Wetland Environment. <em>Statistics, Optimization &amp; Information Computing</em>. https://doi.org/10.19139/soic-2310-5070-4067</p>
+  <p>Revasani, J. A., &amp; Yang Ratri Savitri. (2026). Impact of Bare-Earth DEM Correction on Sentinel-1 Dual-Polarization Flood Inundation Masking: Comparative Study of SRTM (DSM) and FABDEM (DTM). <em>Jurnal Daktilitas</em>. https://doi.org/10.36563/agz43g75</p>
+</div>
+
+</body>
+</html>

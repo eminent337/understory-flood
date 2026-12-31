@@ -17,7 +17,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy scipy pandas scikit-learn xgboost pytest ruff
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy scipy pandas scikit-learn xgboost pyyaml rasterio pyproj shapely pytest ruff
           pip install --no-deps -e .
       - name: Lint with ruff
         run: ruff check src tests scripts
