@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "understory-flood"
+version = "0.1.0"
+description = "Physics-guided multi-frequency SAR and airborne LiDAR terrain fusion with conformal uncertainty for sub-canopy flood mapping"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Peter Aryee", email = "paryee.geospatial@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "xgboost>=2.0",
+    "rasterio>=1.3",
+    "pyproj>=3.5",
+    "matplotlib>=3.7",
+    "planetary-computer>=1.0",
+    "pystac-client>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

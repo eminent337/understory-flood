@@ -1,0 +1,57 @@
+[
+  {
+    "doi": "10.1109/igarss60577.2026.11730873",
+    "year": 2026,
+    "title": "Data-Driven Assessment of Wetland Inundation Capacity Using Sentinel-1 SAR and LiDAR Terrain Data",
+    "journal": "IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium",
+    "authors": [
+      "Anokye, Matilda",
+      "Hashemi-Beni, Leila"
+    ]
+  },
+  {
+    "doi": "10.36563/agz43g75",
+    "year": 2026,
+    "title": "Impact of Bare-Earth DEM Correction on Sentinel-1 Dual-Polarization Flood Innundation Masking: Comparative Study of SRTM (DSM) and FABDEM (DTM)",
+    "journal": "JURNAL DAKTILITAS",
+    "authors": [
+      "Revasani, Jennie Alvina",
+      "Yang Ratri Savitri, "
+    ]
+  },
+  {
+    "doi": "10.19139/soic-2310-5070-4067",
+    "year": 2026,
+    "title": "Hybrid SAR-Optical Remote Sensing for Flood Inundation Mapping: Feature Contribution Analysis in a Wetland Environment",
+    "journal": "Statistics, Optimization &amp; Information Computing",
+    "authors": [
+      "Ika Puspitasari, Desy",
+      "Noersasongko, Edi",
+      "Purwanto, ",
+      "Soeleman, Moch Arief"
+    ]
+  },
+  {
+    "doi": "10.1007/s13157-023-01716-0",
+    "year": 2023,
+    "title": "Connecting Wetland Flooding Patterns to Insect Abundance Using High-Resolution Inundation Frequency Data",
+    "journal": "Wetlands",
+    "authors": [
+      "\u00c5hl\u00e9n, Imenne",
+      "Jarsj\u00f6, Jerker",
+      "Hamb\u00e4ck, Peter A."
+    ]
+  },
+  {
+    "doi": "10.5194/egusphere-egu23-9111",
+    "year": 2023,
+    "title": "Characterizing forest structure using LiDAR and multi-frequency SAR remote sensing",
+    "journal": "",
+    "authors": [
+      "B\u00f6hm, Marianne",
+      "Zehner, Markus",
+      "Schellenberg, Konstantin",
+      "Bueso-Bello, Jos\u00e9-Luis"
+    ]
+  }
+]
