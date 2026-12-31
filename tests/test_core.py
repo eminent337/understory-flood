@@ -38,7 +38,15 @@ def test_terrain_indices_shapes_and_monotonic_slope():
     x = np.linspace(0, 300, 30)
     dtm = np.tile(x, (30, 1)).astype(np.float32)
     out = compute_terrain_indices(dtm, pixel_size_m=30.0)
-    assert set(out.keys()) == {"dtm_rel_local", "dtm_rel_basin", "dtm_slope_deg", "dtm_curv", "twi_proxy"}
+    assert set(out.keys()) == {
+        "dtm_rel_local",
+        "dtm_rel_basin",
+        "dtm_rank_norm",
+        "hand_proxy_m",
+        "dtm_slope_deg",
+        "dtm_curv",
+        "twi_proxy",
+    }
     for arr in out.values():
         assert arr.shape == dtm.shape
     assert np.nanmean(out["dtm_slope_deg"]) > 5.0
