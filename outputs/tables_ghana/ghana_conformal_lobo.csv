@@ -1,0 +1,5 @@
+basin,scp_cov,scp_ambig,mondrian_cov_all,mondrian_cov_wet,mondrian_ambig,weighted_cov,weighted_ambig
+ankobra_basin_gh,0.93675,0.0,0.912125,0.8842105263157894,0.0,0.9685,0.032
+keta_lagoon_gh,0.864875,0.0,0.940375,0.995036165082967,0.0,0.968875,0.03375
+lower_volta_gh,0.9045,0.0,0.905125,0.38446969696969696,0.0,0.9165,0.0
+songor_ramsar_gh,0.88175,0.0,0.86975,0.9379482382288743,0.0,0.903,0.0

@@ -1,0 +1,44 @@
+# Ghana-First Sub-Canopy Flood & Wetland Mapping Benchmark (4 Ecoregions)
+# Covers Lower Volta (2023 Akosombo Dam Spillage), Coastal Ramsar Lagoons/Mangroves,
+# and Western Tropical Forest (high cloud cover).
+
+basins:
+  lower_volta_gh:
+    display_name: "Lower Volta Basin (Mepe-Sogakope)"
+    region: "Volta / Greater Accra, GH"
+    ecoregion: "Alluvial Floodplain (2023 Akosombo Spillage)"
+    epsg: 32630
+    bbox_wgs84: [0.42, 5.95, 0.62, 6.13]
+    wet_window: "2023-09-15/2023-11-30"
+    dry_window: "2023-01-15/2023-03-31"
+    event_note: "Oct-Nov 2023 Akosombo Dam spillage inundation across Mepe, Battor, and Sogakope."
+
+  keta_lagoon_gh:
+    display_name: "Keta Lagoon Complex Ramsar Site"
+    region: "Volta Region, GH"
+    ecoregion: "Coastal Mangrove & Lagoon Wetland"
+    epsg: 32631
+    bbox_wgs84: [0.85, 5.82, 1.05, 6.00]
+    wet_window: "2023-09-15/2023-11-30"
+    dry_window: "2023-01-15/2023-03-31"
+    event_note: "Ramsar-designated coastal lagoon and mangrove complex in eastern Ghana."
+
+  songor_ramsar_gh:
+    display_name: "Songor Lagoon Ramsar Site (Ada Foah)"
+    region: "Greater Accra Region, GH"
+    ecoregion: "Estuarine Mangrove & Volta Delta"
+    epsg: 32630
+    bbox_wgs84: [0.35, 5.75, 0.55, 5.92]
+    wet_window: "2023-09-15/2023-11-30"
+    dry_window: "2023-01-15/2023-03-31"
+    event_note: "Volta estuary and Songor Ramsar coastal wetland system."
+
+  ankobra_basin_gh:
+    display_name: "Lower Ankobra River Basin"
+    region: "Western Region, GH"
+    ecoregion: "Tropical Rainforest Floodplain (Persistent Cloud)"
+    epsg: 32630
+    bbox_wgs84: [-2.30, 4.92, -2.10, 5.10]
+    wet_window: "2023-09-15/2023-11-30"
+    dry_window: "2023-01-15/2023-03-31"
+    event_note: "Dense tropical forest floodplain and coastal mangrove with extreme rainy-season cloud cover."

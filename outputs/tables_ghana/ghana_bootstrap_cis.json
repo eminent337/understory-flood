@@ -1,0 +1,17 @@
+{
+  "SAR_DEM_Fusion_minus_Optical_Only": {
+    "delta_auc": 0.19032502758854933,
+    "ci95_low": 0.18531732108925747,
+    "ci95_high": 0.1953734503198612
+  },
+  "Full_Fusion_minus_Optical_Only": {
+    "delta_auc": 0.1908615495557604,
+    "ci95_low": 0.18587006409382004,
+    "ci95_high": 0.19586857035508523
+  },
+  "DualFreq_SAR_minus_C_Band_SAR": {
+    "delta_auc": 0.0024387320601736246,
+    "ci95_low": 0.0009481357823236863,
+    "ci95_high": 0.003821277500905687
+  }
+}
